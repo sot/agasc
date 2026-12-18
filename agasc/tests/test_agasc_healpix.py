@@ -41,7 +41,7 @@ decs = np.linspace(-40, 40, 10)
     AGASC_FILES["agasc_healpix_*", "1p7"] is None,
     reason="No AGASC 1.7 HEALpix file found",
 )
-@pytest.mark.parametrize("ra, dec", zip(ras, decs))
+@pytest.mark.parametrize("ra, dec", list(zip(ras, decs)))
 def test_get_functions_dec_order_vs_healpix(ra, dec):
     # AGASC 1p7 is dec-ordered.
     agasc_dec = agasc.get_agasc_filename("agasc*", version="1p7")
